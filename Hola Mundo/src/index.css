@@ -1,0 +1,36 @@
+/* Reinicia los márgenes y tamaños por defecto del navegador. */
+* {
+  box-sizing: border-box;
+}
+
+/* Hace que toda la aplicación ocupe el ancho y alto disponibles. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Configuración general del cuerpo de la página. */
+body {
+  min-width: 320px;
+
+  font-family:
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  overflow-x: hidden;
+}
+
+/* Los botones utilizan la misma fuente que el resto de la página. */
+button {
+  font: inherit;
+}

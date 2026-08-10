@@ -1,0 +1,528 @@
+/* ==================================================
+   CONFIGURACIÓN GENERAL
+   ================================================== */
+
+/* Configura correctamente el tamaño de los elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Contenedor principal de toda la aplicación. */
+.app {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  background: #eef2f7;
+  color: #172033;
+
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* Hace que el contenido use toda la pantalla. */
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  padding:
+    30px
+    clamp(20px, 5vw, 70px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==================================================
+   ENCABEZADO
+   ================================================== */
+
+/* Distribuye título, fecha y botón de tema. */
+.encabezado {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+/* Título principal. */
+.encabezado h1 {
+  margin: 5px 0;
+
+  font-size:
+    clamp(2rem, 5vw, 3.2rem);
+}
+
+/* Texto secundario. */
+.encabezado p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+/* Fecha actual. */
+.fecha {
+  color: #64748b;
+
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   BOTONES
+   ================================================== */
+
+/* Configuración general de botones. */
+button {
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 13px 20px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Evento hover de los botones. */
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Botón de cambio de tema. */
+.boton-tema {
+  background: #2563eb;
+  color: white;
+}
+
+/* Hover del botón de tema. */
+.boton-tema:hover {
+  background: #1d4ed8;
+
+  box-shadow:
+    0 7px 18px
+    rgba(37, 99, 235, 0.25);
+}
+
+
+/* ==================================================
+   TARJETA DEL FORMULARIO
+   ================================================== */
+
+/* Tarjeta que contiene todo el ejercicio. */
+.formulario-card {
+  width: 100%;
+
+  flex: 1;
+
+  min-height: 520px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border: 1px solid #dbe2ea;
+
+  border-radius: 24px;
+
+  padding:
+    clamp(25px, 5vw, 60px);
+
+  box-shadow:
+    0 15px 40px
+    rgba(15, 23, 42, 0.12);
+}
+
+
+/* ==================================================
+   ENCABEZADO DEL FORMULARIO
+   ================================================== */
+
+/* Agrupa el icono y el título. */
+.formulario-titulo {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 30px;
+}
+
+/* Icono decorativo. */
+.icono-formulario {
+  width: 65px;
+  height: 65px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dbeafe;
+
+  border-radius: 18px;
+
+  font-size: 2rem;
+}
+
+/* Título interno. */
+.formulario-titulo h2 {
+  margin: 0 0 5px;
+
+  font-size:
+    clamp(1.8rem, 4vw, 2.6rem);
+}
+
+/* Descripción interna. */
+.formulario-titulo p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+
+/* ==================================================
+   FORMULARIO
+   ================================================== */
+
+/* Organiza los elementos del formulario. */
+.formulario {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+/* Etiqueta del campo. */
+.formulario label {
+  font-weight: 700;
+}
+
+/* Campo de texto. */
+.formulario input {
+  width: 100%;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  background: #ffffff;
+
+  color: #172033;
+
+  font-size: 1rem;
+
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Estado focus del input. */
+.formulario input:focus {
+  outline: none;
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(37, 99, 235, 0.12);
+}
+
+/* Texto con la cantidad de caracteres. */
+.contador-caracteres {
+  text-align: right;
+
+  color: #64748b;
+}
+
+/* Botón de envío. */
+.boton-enviar {
+  width: 100%;
+
+  margin-top: 10px;
+
+  background: #2563eb;
+  color: white;
+}
+
+/* Hover del botón enviar. */
+.boton-enviar:hover {
+  background: #1d4ed8;
+
+  box-shadow:
+    0 7px 18px
+    rgba(37, 99, 235, 0.25);
+}
+
+
+/* ==================================================
+   MENSAJE DE ERROR
+   ================================================== */
+
+/* Mensaje personalizado que reemplaza alert(). */
+.mensaje-error {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 20px;
+
+  padding: 15px;
+
+  background: #fee2e2;
+  color: #991b1b;
+
+  border: 1px solid #fca5a5;
+
+  border-radius: 12px;
+}
+
+/* Icono del error. */
+.mensaje-error > span {
+  font-size: 1.7rem;
+}
+
+/* Título del error. */
+.mensaje-error strong {
+  display: block;
+}
+
+/* Texto del error. */
+.mensaje-error p {
+  margin: 3px 0 0;
+}
+
+
+/* ==================================================
+   MENSAJE DE BIENVENIDA
+   ================================================== */
+
+/* Mensaje mostrado después de enviar el formulario. */
+.bienvenida {
+  width: 100%;
+
+  margin-top: 25px;
+
+  padding:
+    clamp(25px, 5vw, 45px);
+
+  text-align: center;
+
+  background: #dcfce7;
+  color: #166534;
+
+  border: 2px solid #86efac;
+
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border 0.2s;
+}
+
+/* Evento hover del mensaje. */
+.bienvenida:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 12px 25px
+    rgba(22, 163, 74, 0.15);
+}
+
+/* Icono de bienvenida. */
+.bienvenida-icono {
+  display: block;
+
+  font-size: 3rem;
+}
+
+/* Nombre del usuario. */
+.bienvenida h3 {
+  margin: 10px 0;
+
+  font-size:
+    clamp(1.7rem, 4vw, 2.5rem);
+}
+
+/* Texto inferior. */
+.bienvenida p {
+  margin: 0 0 15px;
+}
+
+/* Estado activado mediante doble click. */
+.bienvenida.destacada {
+  border: 4px solid #16a34a;
+
+  box-shadow:
+    0 15px 35px
+    rgba(22, 163, 74, 0.25);
+}
+
+
+/* ==================================================
+   MODO OSCURO
+   ================================================== */
+
+/* Fondo principal del modo oscuro. */
+.app.oscuro {
+  background: #020617;
+
+  color: #f8fafc;
+}
+
+/* Textos secundarios del encabezado. */
+.app.oscuro .fecha,
+.app.oscuro .encabezado p {
+  color: #94a3b8;
+}
+
+/* Tarjeta principal en oscuro. */
+.app.oscuro .formulario-card {
+  background: #0f172a;
+
+  border-color: #334155;
+
+  box-shadow:
+    0 15px 40px
+    rgba(0, 0, 0, 0.35);
+}
+
+/* Texto secundario del formulario. */
+.app.oscuro
+.formulario-titulo p,
+.app.oscuro
+.contador-caracteres {
+  color: #94a3b8;
+}
+
+/* Icono en modo oscuro. */
+.app.oscuro
+.icono-formulario {
+  background: #1e3a8a;
+}
+
+/* Input en modo oscuro. */
+.app.oscuro
+.formulario input {
+  background: #1e293b;
+
+  color: #f8fafc;
+
+  border-color: #475569;
+}
+
+/* Placeholder del input. */
+.app.oscuro
+.formulario input::placeholder {
+  color: #94a3b8;
+}
+
+/* Bienvenida en modo oscuro. */
+.app.oscuro
+.bienvenida {
+  background: #052e16;
+
+  color: #bbf7d0;
+
+  border-color: #166534;
+}
+
+/* Bienvenida destacada en modo oscuro. */
+.app.oscuro
+.bienvenida.destacada {
+  border-color: #4ade80;
+}
+
+
+/* ==================================================
+   RESPONSIVE TABLET
+   ================================================== */
+
+@media (max-width: 768px) {
+
+  /* Reduce los espacios laterales. */
+  .contenedor {
+    padding: 25px 20px;
+  }
+
+  /* Ajusta la tarjeta a la tablet. */
+  .formulario-card {
+    min-height: 480px;
+
+    padding: 35px;
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE CELULAR
+   ================================================== */
+
+@media (max-width: 600px) {
+
+  /* Reduce el espacio general. */
+  .contenedor {
+    padding: 20px 15px;
+  }
+
+  /* Cambia el encabezado a formato vertical. */
+  .encabezado {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  /* El botón de tema ocupa todo el ancho. */
+  .boton-tema {
+    width: 100%;
+  }
+
+  /* Reduce la tarjeta principal. */
+  .formulario-card {
+    min-height: auto;
+
+    padding: 25px 18px;
+  }
+
+  /* Acomoda el encabezado interno. */
+  .formulario-titulo {
+    align-items: flex-start;
+  }
+
+  /* Reduce el icono. */
+  .icono-formulario {
+    width: 55px;
+    height: 55px;
+
+    font-size: 1.6rem;
+  }
+}

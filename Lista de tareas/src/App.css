@@ -1,0 +1,716 @@
+/* ==================================================
+   CONFIGURACIÓN GENERAL
+   ================================================== */
+
+/* Configura correctamente el tamaño de todos los elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Contenedor principal de la aplicación. */
+.app {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  background: #eef2f7;
+  color: #172033;
+
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* Hace que el contenido aproveche toda la pantalla. */
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  padding:
+    30px
+    clamp(20px, 5vw, 70px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==================================================
+   ENCABEZADO
+   ================================================== */
+
+/* Organiza título, fecha y botón de tema. */
+.encabezado {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+/* Título principal. */
+.encabezado h1 {
+  margin: 5px 0;
+
+  font-size:
+    clamp(2rem, 5vw, 3.2rem);
+}
+
+/* Subtítulo. */
+.encabezado p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+/* Fecha actual. */
+.fecha {
+  color: #64748b;
+
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   BOTONES
+   ================================================== */
+
+/* Estilo general de los botones. */
+button {
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 12px 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Evento hover de los botones. */
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Botón de cambio de tema. */
+.boton-tema {
+  background: #2563eb;
+  color: white;
+}
+
+/* Hover del botón de tema. */
+.boton-tema:hover {
+  background: #1d4ed8;
+
+  box-shadow:
+    0 7px 18px
+    rgba(37, 99, 235, 0.25);
+}
+
+
+/* ==================================================
+   TARJETA PRINCIPAL
+   ================================================== */
+
+/* Contenedor principal de la lista. */
+.tareas-card {
+  width: 100%;
+
+  flex: 1;
+
+  background: #ffffff;
+
+  border: 1px solid #dbe2ea;
+
+  border-radius: 24px;
+
+  padding:
+    clamp(20px, 4vw, 40px);
+
+  box-shadow:
+    0 15px 40px
+    rgba(15, 23, 42, 0.12);
+}
+
+
+/* ==================================================
+   FORMULARIO
+   ================================================== */
+
+/* Organiza el formulario. */
+.formulario-tarea {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+/* Etiqueta del input. */
+.formulario-tarea label {
+  font-weight: 700;
+}
+
+/* Agrupa el input y botón. */
+.entrada-tarea {
+  width: 100%;
+
+  display: flex;
+
+  gap: 10px;
+}
+
+/* Campo de texto. */
+.entrada-tarea input {
+  flex: 1;
+
+  min-width: 0;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 10px;
+
+  padding: 14px;
+
+  background: #ffffff;
+  color: #172033;
+
+  font-size: 1rem;
+
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Estilo cuando el input recibe foco. */
+.entrada-tarea input:focus {
+  outline: none;
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(37, 99, 235, 0.12);
+}
+
+/* Botón para agregar tareas. */
+.entrada-tarea button {
+  background: #2563eb;
+  color: white;
+}
+
+/* Hover del botón agregar. */
+.entrada-tarea button:hover {
+  background: #1d4ed8;
+}
+
+
+/* ==================================================
+   MENSAJES PERSONALIZADOS
+   ================================================== */
+
+/* Estilo base de los mensajes. */
+.mensaje {
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 13px 15px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+}
+
+/* Mensaje de éxito. */
+.mensaje.exito {
+  background: #dcfce7;
+  color: #166534;
+
+  border: 1px solid #86efac;
+}
+
+/* Mensaje de error. */
+.mensaje.error {
+  background: #fee2e2;
+  color: #991b1b;
+
+  border: 1px solid #fca5a5;
+}
+
+
+/* ==================================================
+   RESUMEN
+   ================================================== */
+
+/* Distribuye las estadísticas de tareas. */
+.resumen-tareas {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin: 25px 0;
+}
+
+/* Cada tarjeta de estadística. */
+.resumen-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 20px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+}
+
+/* Nombre de la estadística. */
+.resumen-item span {
+  color: #64748b;
+}
+
+/* Número de tareas. */
+.resumen-item strong {
+  font-size: 2rem;
+}
+
+/* Cantidad completada. */
+.cantidad-completadas {
+  color: #16a34a;
+}
+
+/* Cantidad pendiente. */
+.cantidad-pendientes {
+  color: #ea580c;
+}
+
+
+/* ==================================================
+   LISTA DE TAREAS
+   ================================================== */
+
+/* Contenedor general de la lista. */
+.contenedor-lista {
+  width: 100%;
+}
+
+/* Encabezado de la lista. */
+.titulo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 15px;
+}
+
+/* Título Mis tareas. */
+.titulo-lista h2 {
+  margin: 0;
+}
+
+/* Número total. */
+.titulo-lista span {
+  color: #64748b;
+}
+
+/* Organiza las tareas verticalmente. */
+.lista {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* ==================================================
+   TAREA INDIVIDUAL
+   ================================================== */
+
+/* Diseño de cada tarea. */
+.tarea {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 17px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border 0.2s;
+}
+
+/* Evento hover de la tarea. */
+.tarea:hover {
+  transform: translateX(4px);
+
+  border-color: #93c5fd;
+}
+
+/* Información del lado izquierdo. */
+.informacion-tarea {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+/* Título de la tarea. */
+.informacion-tarea h3 {
+  margin: 0 0 5px;
+
+  overflow-wrap: anywhere;
+}
+
+/* Estado de la tarea. */
+.informacion-tarea small {
+  color: #64748b;
+}
+
+
+/* ==================================================
+   INDICADOR
+   ================================================== */
+
+/* Círculo que representa una tarea pendiente. */
+.indicador {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 2px solid #94a3b8;
+
+  border-radius: 50%;
+
+  font-weight: bold;
+}
+
+/* Círculo cuando la tarea está completada. */
+.indicador.completado {
+  background: #16a34a;
+
+  border-color: #16a34a;
+
+  color: white;
+}
+
+
+/* ==================================================
+   TAREA COMPLETADA
+   ================================================== */
+
+/* Cambia el aspecto de una tarea completada. */
+.tarea.completada {
+  background: #f0fdf4;
+}
+
+/* Tacha el texto completado. */
+.tarea.completada h3 {
+  text-decoration: line-through;
+
+  color: #64748b;
+}
+
+
+/* ==================================================
+   TAREA IMPORTANTE
+   ================================================== */
+
+/* Se activa mediante doble click. */
+.tarea.importante {
+  border: 2px solid #f59e0b;
+
+  background: #fffbeb;
+}
+
+
+/* ==================================================
+   BOTONES DE ESTADO
+   ================================================== */
+
+/* Botón para completar una tarea. */
+.boton-completar {
+  background: #16a34a;
+  color: white;
+
+  flex-shrink: 0;
+}
+
+/* Hover completar. */
+.boton-completar:hover {
+  background: #15803d;
+}
+
+/* Botón para volver a pendiente. */
+.boton-pendiente {
+  background: #64748b;
+  color: white;
+
+  flex-shrink: 0;
+}
+
+/* Hover pendiente. */
+.boton-pendiente:hover {
+  background: #475569;
+}
+
+
+/* ==================================================
+   LISTA VACÍA
+   ================================================== */
+
+/* Mensaje cuando no existen tareas. */
+.sin-tareas {
+  width: 100%;
+
+  padding: 60px 20px;
+
+  text-align: center;
+
+  background: #f8fafc;
+
+  border: 2px dashed #cbd5e1;
+
+  border-radius: 15px;
+}
+
+/* Icono. */
+.sin-tareas span {
+  display: block;
+
+  font-size: 3rem;
+}
+
+/* Título. */
+.sin-tareas h3 {
+  margin: 15px 0 5px;
+}
+
+/* Descripción. */
+.sin-tareas p {
+  margin: 0;
+
+  color: #64748b;
+}
+
+
+/* ==================================================
+   AYUDA
+   ================================================== */
+
+/* Explica el evento de doble click. */
+.ayuda {
+  display: block;
+
+  margin-top: 20px;
+
+  text-align: center;
+
+  color: #64748b;
+}
+
+
+/* ==================================================
+   MODO OSCURO
+   ================================================== */
+
+/* Fondo principal oscuro. */
+.app.oscuro {
+  background: #020617;
+
+  color: #f8fafc;
+}
+
+/* Textos secundarios. */
+.app.oscuro .fecha,
+.app.oscuro .encabezado p {
+  color: #94a3b8;
+}
+
+/* Tarjeta principal en oscuro. */
+.app.oscuro .tareas-card {
+  background: #0f172a;
+
+  border-color: #334155;
+}
+
+/* Input en modo oscuro. */
+.app.oscuro
+.entrada-tarea input {
+  background: #1e293b;
+
+  color: #f8fafc;
+
+  border-color: #475569;
+}
+
+/* Estadísticas en modo oscuro. */
+.app.oscuro
+.resumen-item {
+  background: #1e293b;
+
+  border-color: #334155;
+}
+
+/* Tareas en modo oscuro. */
+.app.oscuro .tarea {
+  background: #1e293b;
+
+  border-color: #334155;
+}
+
+/* Tarea completada en oscuro. */
+.app.oscuro
+.tarea.completada {
+  background: #052e16;
+}
+
+/* Importante en modo oscuro. */
+.app.oscuro
+.tarea.importante {
+  background: #422006;
+
+  border-color: #f59e0b;
+}
+
+/* Lista vacía en modo oscuro. */
+.app.oscuro
+.sin-tareas {
+  background: #1e293b;
+
+  border-color: #475569;
+}
+
+/* Textos secundarios en oscuro. */
+.app.oscuro
+.informacion-tarea small,
+.app.oscuro
+.titulo-lista span,
+.app.oscuro
+.sin-tareas p,
+.app.oscuro
+.ayuda,
+.app.oscuro
+.resumen-item span {
+  color: #94a3b8;
+}
+
+
+/* ==================================================
+   RESPONSIVE TABLET
+   ================================================== */
+
+@media (max-width: 768px) {
+
+  /* Reduce espacios laterales. */
+  .contenedor {
+    padding: 25px 20px;
+  }
+
+  /* Aprovecha mejor la pantalla de tablet. */
+  .tareas-card {
+    padding: 25px;
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE CELULAR
+   ================================================== */
+
+@media (max-width: 600px) {
+
+  /* Reduce el margen de la aplicación. */
+  .contenedor {
+    padding: 20px 15px;
+  }
+
+  /* Encabezado vertical. */
+  .encabezado {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  /* Botón de tema completo. */
+  .boton-tema {
+    width: 100%;
+  }
+
+  /* Input y botón se muestran verticalmente. */
+  .entrada-tarea {
+    flex-direction: column;
+  }
+
+  /* Botón agregar usa todo el ancho. */
+  .entrada-tarea button {
+    width: 100%;
+  }
+
+  /* Estadísticas verticales. */
+  .resumen-tareas {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cada tarea pasa a formato vertical. */
+  .tarea {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  /* Botón de estado usa todo el ancho. */
+  .tarea button {
+    width: 100%;
+  }
+
+  /* Tarjeta aprovecha el ancho del celular. */
+  .tareas-card {
+    padding: 20px 15px;
+  }
+}

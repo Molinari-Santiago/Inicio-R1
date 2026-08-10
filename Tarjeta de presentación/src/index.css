@@ -1,0 +1,40 @@
+/* Aplica el cálculo correcto de tamaños. */
+* {
+  box-sizing: border-box;
+}
+
+/* Hace que React utilice toda la pantalla. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* Configuración general de la página. */
+body {
+  min-width: 320px;
+
+  margin: 0;
+
+  font-family:
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  overflow-x: hidden;
+}
+
+/* Inputs y botones heredan la fuente general. */
+button,
+input {
+  font: inherit;
+}

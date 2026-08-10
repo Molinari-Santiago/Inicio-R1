@@ -1,0 +1,393 @@
+/* ==================================================
+   CONFIGURACIÓN GENERAL
+   ================================================== */
+
+/* Aplica box-sizing a todos los elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Contenedor principal de toda la aplicación. */
+.app {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  background: #eef2f7;
+  color: #172033;
+
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+/* Contenedor interno de la página. */
+.contenedor {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+
+  padding: 30px clamp(20px, 5vw, 70px);
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==================================================
+   ENCABEZADO
+   ================================================== */
+
+/* Organiza el título, fecha y botón de tema. */
+header {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+/* Título principal del ejercicio. */
+header h1 {
+  margin: 5px 0 0;
+
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Fecha actual. */
+header span {
+  font-weight: 600;
+  color: #64748b;
+}
+
+
+/* ==================================================
+   BOTONES
+   ================================================== */
+
+/* Estilo general de todos los botones. */
+button {
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 10px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Evento visual hover sobre los botones. */
+button:hover {
+  transform: translateY(-3px);
+
+  background: #1d4ed8;
+
+  box-shadow:
+    0 6px 15px
+    rgba(37, 99, 235, 0.25);
+}
+
+
+/* ==================================================
+   TARJETA HOLA MUNDO
+   ================================================== */
+
+/* Tarjeta principal que ocupa el espacio disponible. */
+.hola-card {
+  width: 100%;
+
+  flex: 1;
+
+  min-height: 450px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  text-align: center;
+
+  border-radius: 24px;
+
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+/* Efecto cuando el mouse pasa sobre la tarjeta. */
+.hola-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Título Hola Mundo. */
+.hola-card h2 {
+  margin: 0 0 15px;
+
+  font-size: clamp(3rem, 10vw, 7rem);
+}
+
+/* Texto secundario. */
+.hola-card p {
+  margin: 0 0 25px;
+
+  font-size: 1.2rem;
+}
+
+/* Texto informativo del doble click. */
+.hola-card small {
+  font-size: 0.9rem;
+}
+
+
+/* ==================================================
+   ESTILO CLÁSICO
+   ================================================== */
+
+/* Fondo y colores del modo clásico. */
+.hola-card.clasico {
+  background: #ffffff;
+
+  color: #172033;
+
+  border: 1px solid #dbe2ea;
+
+  box-shadow:
+    0 15px 40px
+    rgba(15, 23, 42, 0.12);
+}
+
+/* Color del título en modo clásico. */
+.hola-card.clasico h2 {
+  color: #1d4ed8;
+}
+
+/* Color del texto en modo clásico. */
+.hola-card.clasico p {
+  color: #334155;
+}
+
+/* Color del texto pequeño. */
+.hola-card.clasico small {
+  color: #64748b;
+}
+
+
+/* ==================================================
+   ESTILO NEÓN
+   ================================================== */
+
+/* Fondo oscuro y borde brillante del estilo neón. */
+.hola-card.neon {
+  background: #111827;
+
+  color: #f8fafc;
+
+  border: 2px solid #22d3ee;
+
+  box-shadow:
+    0 0 25px
+    rgba(34, 211, 238, 0.3);
+}
+
+/* Título brillante. */
+.hola-card.neon h2 {
+  color: #22d3ee;
+
+  text-shadow:
+    0 0 15px
+    rgba(34, 211, 238, 0.7);
+}
+
+/* Texto principal del modo neón. */
+.hola-card.neon p {
+  color: #e2e8f0;
+}
+
+/* Texto informativo del modo neón. */
+.hola-card.neon small {
+  color: #94a3b8;
+}
+
+
+/* ==================================================
+   ESTILO PASTEL
+   ================================================== */
+
+/* Fondo y colores del estilo pastel. */
+.hola-card.pastel {
+  background: #fce7f3;
+
+  color: #4a1730;
+
+  border: 2px solid #f9a8d4;
+
+  box-shadow:
+    0 15px 40px
+    rgba(190, 24, 93, 0.12);
+}
+
+/* Título del modo pastel. */
+.hola-card.pastel h2 {
+  color: #9d174d;
+}
+
+/* Texto principal del modo pastel. */
+.hola-card.pastel p {
+  color: #701a45;
+}
+
+/* Texto informativo del modo pastel. */
+.hola-card.pastel small {
+  color: #831843;
+}
+
+
+/* ==================================================
+   SELECTOR DE ESTILOS
+   ================================================== */
+
+/* Distribuye los tres botones de estilos. */
+.estilos {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+/* Cada botón ocupa completamente su columna. */
+.estilos button {
+  width: 100%;
+}
+
+
+/* ==================================================
+   MODO OSCURO
+   ================================================== */
+
+/* Cambia el fondo general de la página. */
+.app.oscuro {
+  background: #020617;
+
+  color: #f8fafc;
+}
+
+/* Modifica el color de la fecha en modo oscuro. */
+.app.oscuro header span {
+  color: #94a3b8;
+}
+
+/*
+  El estilo clásico conserva colores claros
+  aunque el modo oscuro general esté activado.
+*/
+.app.oscuro .hola-card.clasico {
+  background: #ffffff;
+  color: #172033;
+}
+
+.app.oscuro .hola-card.clasico h2 {
+  color: #1d4ed8;
+}
+
+.app.oscuro .hola-card.clasico p {
+  color: #334155;
+}
+
+.app.oscuro .hola-card.clasico small {
+  color: #64748b;
+}
+
+/*
+  El estilo pastel también mantiene sus propios
+  colores para conservar un buen contraste.
+*/
+.app.oscuro .hola-card.pastel {
+  background: #fce7f3;
+  color: #4a1730;
+}
+
+.app.oscuro .hola-card.pastel h2 {
+  color: #9d174d;
+}
+
+.app.oscuro .hola-card.pastel p {
+  color: #701a45;
+}
+
+.app.oscuro .hola-card.pastel small {
+  color: #831843;
+}
+
+
+/* ==================================================
+   RESPONSIVE TABLET
+   ================================================== */
+
+@media (max-width: 768px) {
+  /* Reduce los espacios internos en tablet. */
+  .contenedor {
+    padding: 25px 20px;
+  }
+
+  .hola-card {
+    min-height: 400px;
+
+    padding: 30px 20px;
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE CELULAR
+   ================================================== */
+
+@media (max-width: 600px) {
+  /* Coloca el encabezado en forma vertical. */
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* El botón de tema ocupa todo el ancho. */
+  header button {
+    width: 100%;
+  }
+
+  /* Reduce el espacio de la tarjeta. */
+  .hola-card {
+    min-height: 350px;
+
+    padding: 25px 15px;
+  }
+
+  /* Los botones se muestran uno debajo de otro. */
+  .estilos {
+    grid-template-columns: 1fr;
+  }
+}
